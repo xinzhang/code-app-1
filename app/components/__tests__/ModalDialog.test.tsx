@@ -262,17 +262,17 @@ describe('ModalDialog Component', () => {
       await user.tab();
       expect(closeButton).toHaveFocus();
 
-      // Tab to button 1
+      // Tab to button 1 (first child element)
       await user.tab();
       expect(screen.getByTestId('button-1')).toHaveFocus();
 
-      // Tab to input
-      await user.tab();
-      expect(screen.getByTestId('input-1')).toHaveFocus();
-
-      // Tab to button 2
+      // Tab to button 2 (second child element)
       await user.tab();
       expect(screen.getByTestId('button-2')).toHaveFocus();
+
+      // Tab to input (third child element)
+      await user.tab();
+      expect(screen.getByTestId('input-1')).toHaveFocus();
 
       // Tab should cycle back to close button
       await user.tab();
@@ -359,10 +359,12 @@ describe('ModalDialog Component', () => {
     });
 
     it('should handle special characters in title and content', () => {
+      const specialTitle = 'Modal with <special> & "characters"';
+
       render(
         <ModalDialog
           {...defaultProps}
-          title="Modal with <special> & \"characters\""
+          title={specialTitle}
         >
           <p>Content with &lt;special&gt; characters</p>
         </ModalDialog>
