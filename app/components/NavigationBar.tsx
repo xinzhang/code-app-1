@@ -336,7 +336,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
 
   // Handle keyboard navigation
   const handleKeyDown = useCallback(
-    (e: KeyboardEvent, itemIndex?: number) => {
+    (e: KeyboardEvent<HTMLAnchorElement | HTMLButtonElement>, item: NavItem) => {
       if (e.key === 'Escape') {
         setIsMobileMenuOpen(false);
         hamburgerButtonRef.current?.focus();
@@ -345,8 +345,8 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
 
       if (isMobileMenuOpen) return;
 
-      const flatItems = items.flatMap(item => [item, ...(item.children || [])]);
-      const currentIndex = itemIndex ?? focusedIndex;
+      const flatItems = items.flatMap(i => [i, ...(i.children || [])]);
+      const currentIndex = flatItems.findIndex(i => i.href === item.href);
 
       switch (e.key) {
         case 'ArrowDown':
@@ -394,7 +394,6 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         ref={navRef}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         aria-label="Main navigation"
-        onKeyDown={e => handleKeyDown(e)}
       >
         <div className="flex items-center justify-between h-16">
           {/* Brand/Logo */}
