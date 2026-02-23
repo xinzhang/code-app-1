@@ -62,6 +62,7 @@ export default function ComponentsDemoPage() {
     },
     {
       label: 'Components',
+      href: '#',
       children: [
         { label: 'UserCard', href: '#usercard' },
         { label: 'DataTable', href: '#datatable' },
