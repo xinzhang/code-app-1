@@ -125,9 +125,8 @@ export default function ComponentsDemoPage() {
             <DataTable
               data={sampleUsers}
               columns={columns}
-              searchable
-              pagination
-              itemsPerPage={3}
+              pageSize={3}
+              searchLabel="Search users..."
             />
           </div>
         </section>
